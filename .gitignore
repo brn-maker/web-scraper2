@@ -1,3 +1,7 @@
+cd ~/Documents/web-scraper2
+
+# Create a proper .gitignore in the root
+cat > .gitignore << 'EOL'
 # Python
 __pycache__/
 *.py[cod]
@@ -30,17 +34,20 @@ ENV/
 *.db
 *.sqlite3
 
-# Data files (optional - you might want to keep sample data)
+# Data files
 data/*.json
 data/*.csv
 !data/.gitkeep
 
-# Node.js
-node_modules/
+# Node.js (for dashboard)
+dashboard/node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.next/
+
+# Next.js
+dashboard/.next/
+dashboard/out/
 
 # Environment variables
 .env
@@ -58,3 +65,24 @@ yarn-error.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Next.js build files
+.next/
+out/
+
+# Production builds
+build/
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Vercel
+.vercel
+EOL
+
+# Remove the dashboard/.gitignore since we're handling it at root level
+rm dashboard/.gitignore
+
+# Create the data/.gitkeep file
+touch data/.gitkeep
